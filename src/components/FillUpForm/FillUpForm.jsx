@@ -7,7 +7,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CalendarDays, Upload, Users, BookOpen, HelpCircle, LogOut } from "lucide-react";
-import api from "../../api"; // your axios instance from api.js
 import Sidebar from "../Sidebar/Sidebar";
 
 export default function FillUpForm() {

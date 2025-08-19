@@ -69,7 +69,7 @@ export default function UserSidebar({ active = "dashboard" }) {
       </div>
       <div>
         <Link
-          to="/logout"
+          to="/"
           className="flex items-center gap-2 text-red-600 font-medium hover:underline underline-offset-4"
         >
           <LogOut size={18} /> Logout
