@@ -25,7 +25,8 @@ import UserHistory from './pages/UserHistory/UserHistory';
 import AdminSettings from './pages/AdminSettings/AdminSettings';
 import ManageFeature from './pages/ManageFeature/ManageFeature';
 import DonationRequest from './pages/DonationRequest/DonationRequest';
-import DonationRequest from './pages/DonationRequest/DonationRequest';
+import Unauthorized from './pages/Unauthorized/Unauthorized';
+// import DonationRequest from './pages/DonationRequest/DonationRequest';
 
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
             <Route path="/setting" element={<AdminSettings />} />
             <Route path="/manage-feature" element={<ManageFeature />} />
             <Route path="/donation-request" element={<DonationRequest />} />
+            <Route path="/unauthorized" element={<Unauthorized />} />
             <Route
               path="/dashboard"
               element={

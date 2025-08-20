@@ -607,7 +607,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Star, ChevronRight, ChevronLeft } from "lucide-react";
-import api from "../../api";
+
 const books = [
   {
     id: 1,
@@ -698,38 +698,7 @@ export default function NewBookCollections() {
   // Start with first row (3 cards). "See More" reveals the second row (next 3).
   const [visibleCount, setVisibleCount] = useState(3);
   const navigate = useNavigate();
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const fetchBooks = async () => {
-      try {
-        const response = await api.get("/book/new-collection");
-        const rawBooks = response.data.data || [];
-
-        // Normalize data
-        const normalizedBooks = rawBooks.map(book => ({
-          id: book.id,
-          title: book.name || book.title || "Untitled",
-          author: book.authors || book.author || "Unknown",
-          image: book.book_cover_url || book.image || "",
-          rating: book.average_rating || book.rating || 0,
-          status: book.available_copies > 0 ? "Available" : "Out Of Stock",
-        }));
-        setBooks(normalizedBooks);
-      } catch (err) {
-        setError("Failed to fetch books");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBooks();
-  }, []);
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
-  
   const showMore = () => setVisibleCount((prev) => Math.min(6, books.length));
   const showLess = () => setVisibleCount(3);
 

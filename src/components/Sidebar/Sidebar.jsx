@@ -104,15 +104,14 @@ export default function Sidebar({ onSelect }) {
 
   useEffect(() => {
     let isMounted = true;
-    api
-      .get("/category/list")
-      .then((res) => {
-        if (isMounted && res.data?.categories) {
-          setCategories(res.data.categories);
-        }
+    fetch("/books.json")
+      .then((r) => r.json())
+      .then((data) => {
+        if (!isMounted) return;
+        setAllBooks(Array.isArray(data) ? data : []);
       })
       .catch(() => {
-        if (isMounted) setCategories([]);
+        if (isMounted) setAllBooks([]);
       });
     return () => {
       isMounted = false;
@@ -437,11 +436,12 @@ export default function Sidebar({ onSelect }) {
             >
               <button
                 type="button"
-                onClick={() => handleCategory(cat)}
-                className="w-full text-left text-sm px-2 py-2 rounded block transition-all duration-200 text-gray-700 hover:bg-sky-100"
+                onClick={() => setFilter({ type: "tool", value: tool.name })}
+                className="text-sm text-gray-700 hover:text-sky-600 flex-1 text-left"
               >
-                {cat.category_name}
+                {tool.name}
               </button>
+              <span className="text-xs text-gray-500">{tool.users}</span>
             </li>
           ))}
         </ul>

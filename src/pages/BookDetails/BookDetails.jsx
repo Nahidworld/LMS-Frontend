@@ -1607,6 +1607,7 @@ import {
   ThumbsUp,
   ThumbsDown,
 } from "lucide-react";
+import Slider from "../../components/Slider/Slider";
 
 /** Demo reviews DB (unchanged) */
 const REVIEWS_DB = {
@@ -2495,14 +2496,16 @@ export default function BookDetails() {
 
         {/* ==== RELATED BOOKS ==== */}
         <div className="lg:col-span-2">
-          <div className="mt-10 rounded-lg border border-gray-300 overflow-hidden bg-white">
+          <Slider title={"Related Books"} items={relatedBooks} className="p-3 sm:p-4" />
+          {/* <div className="mt-10 rounded-lg border border-gray-300 overflow-hidden bg-white">
             <div className="px-4 py-3 flex items-center justify-between">
               <h3 className="text-lg font-bold text-gray-800">Related Books</h3>
             </div>
 
-            <div className="border-t border-gray-300">
-              <div className="p-3 sm:p-4">
-                <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center">
+            <div className="border-t border-gray-300"> */}
+              
+              {/* <div className="p-3 sm:p-4"> */}
+                {/* <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center">
                   {relatedBooks.map((book) => (
                     <div
                       key={book.id}
@@ -2555,9 +2558,9 @@ export default function BookDetails() {
                     <div className="text-sm text-gray-500">No related books.</div>
                   )}
                 </div>
-              </div>
-            </div>
-          </div>
+              </div> */}
+            {/* </div>
+          </div> */}
         </div>
       </div>
 
