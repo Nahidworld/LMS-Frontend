@@ -21,6 +21,13 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
 
+  // const normalizeBookData = (book) => ({
+  //   id: book.id,
+  //   title: book.title,
+  //   author: book.author,
+  //   coverUrl: book.book_cover_url,
+  // });
+
   const fetchBookData = async () => {
     try {
       setLoading(true);
@@ -33,12 +40,28 @@ export default function Home() {
           api.get("/book/new-collection"),
         ]);
 
-      setRecommended(recommendedResponse.data.data.map(normalizeBookData));
-      setPopular(popularResponse.data.data.map(normalizeBookData));
-      setNewBookCollections(newBookCollectionsResponse.data.data.map(normalizeBookData));
+  //     setRecommended(recommendedResponse.data.map(normalizeBookData));
+  //     setPopular(popularResponse.data.map(normalizeBookData));
+  //     setNewBookCollections(newBookCollectionsResponse.data.map(normalizeBookData));
+  //   } catch (error) {
+  //     console.error("Error fetching book data:", error);
+  //     setErrorMsg("Failed to load book data. Please try again later.\n".error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+  // Adjust depending on API shape
+      const recData = recommendedResponse.data || [];
+      const popData =  popularResponse.data || [];
+      const newData = newBookCollectionsResponse.data || [];
+
+      setRecommended(recData.map(normalizeBookData));
+      // console.log("Recommended Books:", recData);
+      setPopular(popData.map(normalizeBookData));
+      setNewBookCollections(newData.map(normalizeBookData));
     } catch (error) {
       console.error("Error fetching book data:", error);
-      setErrorMsg("Failed to load book data. Please try again later.\n".error);
+      setErrorMsg("Failed to load book data. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -99,7 +122,7 @@ export default function Home() {
           
               <Slider
                 title="New Book Collections"
-                items={popular}
+                items={newBookCollections}
 
               />
             </>
