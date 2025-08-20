@@ -1,5 +1,4 @@
 
-
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
 import {
@@ -15,7 +14,7 @@ import {
   ThumbsDown,
 } from "lucide-react";
 import Slider from "../../components/Slider/Slider";
-import normalizeBookData from "../../components/NormalizeBookData/NormalizeBookData";
+import api from "../../api";
 
 /** Demo reviews DB (unchanged) */
 const REVIEWS_DB = {
@@ -138,20 +137,20 @@ export default function BookDetails() {
       ? null
       : {
           id: b.id,
-          title: b.name,
-          authors: b.author || "Unknown",
-          coverImage: b.book_cover_url || b.image,
-          rating: b.average_rating ?? 0,
-          ratingCount: b.review_count ?? 0,
+          title: b.name || "Untitled",
+          authors: b.authors || b.author || "Unknown",
+          coverImage: b.coverImage || b.image,
+          rating: b.rating ?? 0,
+          ratingCount: b.ratingCount ?? 0,
           publisher: b.publisher ?? "—",
-          publishDate: b.publication_year ?? "",
-          category: b.category ?? b.category?.name ?? "General",
-          pdfLink: b.pdf_file_url ?? "#",
+          publishDate: b.publishDate ?? "",
+          category: b.category ?? "General",
+          pdfLink: b.pdfLink ?? "#",
           status: b.status,
-          image: b.book_cover_url,
-          summary: b.short_details || b.summary || b.description || "",
-          summaryIntro: b.short_details|| b.summary_intro || null,
-          summaryTail: b.short_details || b.summary_tail || null,
+          image: b.image,
+          summary: b.longSummary || b.summary || b.description || "",
+          summaryIntro: b.summaryIntro || b.summary_intro || null,
+          summaryTail: b.summaryTail || b.summary_tail || null,
           authorPhoto:
             b.authorPhoto ||
             b.author_image ||
@@ -1119,5 +1118,4 @@ export default function BookDetails() {
     </div>
   );
 }
-
 
